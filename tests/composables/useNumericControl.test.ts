@@ -59,6 +59,14 @@ describe('createNumericAdaptTarget', () => {
 
     expect(adapt('42')).toBe(42)
   })
+
+  it('keeps zero, which is a value and not an empty input', () => {
+    expect(createNumericAdaptTarget(undefined)(0)).toBe(0)
+  })
+
+  it.each([null, undefined, '', Number.NaN])('clears %s', (value) => {
+    expect(createNumericAdaptTarget('cleared')(value)).toBe('cleared')
+  })
 })
 
 describe('useNumericControl', () => {
@@ -83,6 +91,9 @@ describe('useNumericControl', () => {
 
     mounted.result.onChange('2.5')
     expect(mounted.handleChange).toHaveBeenCalledWith('value', 2.5)
+
+    mounted.result.onChange(0)
+    expect(mounted.handleChange).toHaveBeenLastCalledWith('value', 0)
     mounted.stop()
   })
 })

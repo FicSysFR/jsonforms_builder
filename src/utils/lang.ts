@@ -51,6 +51,10 @@ export const isEmpty = (value: unknown): boolean => {
   return Object.keys(value as object).length === 0
 }
 
+/** Empty selection: like `isEmpty`, but `0`, `false` and `true` are legitimate enum values. */
+export const isEmptyChoice = (value: unknown): boolean =>
+  value !== 0 && typeof value !== 'boolean' && isEmpty(value)
+
 /** Reads a dotted / bracketed path (`a.b[0].c`, `a['b']`), or returns `defaultValue`. */
 export const get = <T = unknown>(value: unknown, path: string, defaultValue?: T): T => {
   let current = value

@@ -45,9 +45,10 @@ export const formatNumericValue = (
   return value as string | number
 }
 
+/** `isEmpty` counts `0` as empty; here it is a value like any other. */
 export const createNumericAdaptTarget = (clearValue: unknown) => {
   return (value: unknown): unknown => {
-    return isEmpty(value) ? clearValue : Number(value)
+    return isEmpty(value) && value !== 0 ? clearValue : Number(value)
   }
 }
 

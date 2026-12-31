@@ -1,5 +1,5 @@
 import { computed } from 'vue'
-import { isEmpty } from '../utils/lang'
+import { isEmptyChoice } from '../utils/lang'
 import { useUiControl } from '../utils'
 import type { useJsonFormsEnumControl } from '@jsonforms/vue'
 
@@ -12,7 +12,7 @@ type UseRadioGroupControlOptions = {
 }
 
 export const createRadioAdaptTarget = (clearValue: unknown) => {
-  return (value: unknown) => (isEmpty(value) ? clearValue : value)
+  return (value: unknown) => (isEmptyChoice(value) ? clearValue : value)
 }
 
 export const useRadioGroupControl = ({

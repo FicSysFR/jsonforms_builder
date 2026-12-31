@@ -29,6 +29,13 @@ export const schema: JsonSchema = {
     },
     select: { type: 'string', enum: ['north', 'south'] },
     radio: { type: 'string', enum: ['yes', 'no'] },
+    numericConstants: {
+      oneOf: [
+        { const: 0, title: 'None' },
+        { const: 2, title: 'Two' },
+      ],
+    },
+    radioBoolean: { type: 'boolean', enum: [true, false] },
     multiEnum: {
       type: 'array',
       uniqueItems: true,
@@ -123,6 +130,8 @@ export const buildUischema = ({ schemaRule = false } = {}) =>
           control('oneOfConstants'),
           control('select', { format: 'select' }),
           control('radio', { format: 'radio' }),
+          control('numericConstants'),
+          control('radioBoolean', { format: 'radio' }),
           control('multiEnum'),
           control('tags', { format: 'tags' }),
         ],
@@ -169,6 +178,8 @@ export const data = {
   oneOfConstants: 'draft',
   select: 'north',
   radio: 'yes',
+  numericConstants: 2,
+  radioBoolean: true,
   multiEnum: ['red'],
   tags: ['one'],
   date: '2026-11-17',
