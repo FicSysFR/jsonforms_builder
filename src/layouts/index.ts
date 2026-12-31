@@ -6,6 +6,9 @@ import VerticalAndHorizontalLayoutRenderer, {
 import CategorizationLayoutRenderer, {
   entry as categorizationRendererEntry,
 } from './categorization.vue'
+import CategorizationAccordionLayoutRenderer, {
+  entry as categorizationAccordionRendererEntry,
+} from './categorization-accordion.vue'
 import GroupLayoutRenderer, { entry as groupRendererEntry } from './group.vue'
 import ListWithDetailRenderer, {
   entry as listWithDetailRendererEntry,
@@ -14,6 +17,7 @@ import ListWithDetailRenderer, {
 export {
   VerticalAndHorizontalLayoutRenderer,
   CategorizationLayoutRenderer,
+  CategorizationAccordionLayoutRenderer,
   GroupLayoutRenderer,
   ListWithDetailRenderer,
 }
@@ -23,6 +27,7 @@ export {
 export const layoutsRenderers = [
   rendererEntry(verticalAndHorizontalRendererEntry, VerticalAndHorizontalLayoutRenderer),
   rendererEntry(categorizationRendererEntry, CategorizationLayoutRenderer),
+  rendererEntry(categorizationAccordionRendererEntry, CategorizationAccordionLayoutRenderer),
   rendererEntry(groupRendererEntry, GroupLayoutRenderer),
   rendererEntry(listWithDetailRendererEntry, ListWithDetailRenderer),
 ]

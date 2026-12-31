@@ -156,11 +156,13 @@ instead of `endpoint`. Full reference: [WYSIWYG editor & AI](https://ficsysfr.gi
 | `string` + `format: data-url` | `UFileUpload` |
 | `number` / `integer` | `UInputNumber` |
 | `number` + `options.slider` | `USlider` |
+| `array` of `number` + `options.slider` | `USlider` with several thumbs (range) |
 | `number` + `options.format: rating` | `UInputRating` |
 | `boolean` | `UCheckbox` (`USwitch` via `options.toggle`) |
 | `enum` | `USelectMenu` |
 | `enum` + `options.format: select` | `USelect` (no search) |
 | `enum` + `options.format: radio` | `URadioGroup` |
+| `enum` / enum `array` + `options.format: listbox` | always-open `UListbox` (single or multiple, filter) |
 | `string` + `options.api` | `UInputMenu` (remote search) |
 | `format: date` / `date-time` / `time` | `UInputDate` / `UInputTime` |
 | `format: date` + `options.format: calendar` | expanded `UCalendar` |
@@ -168,7 +170,7 @@ instead of `endpoint`. Full reference: [WYSIWYG editor & AI](https://ficsysfr.gi
 | `array` | repeatable cards (add, reorder, remove) |
 | `oneOf` | variant selector + sub-form |
 | `Group` | titled `UCard` |
-| `Categorization` | `UTabs` (`UStepper` via `options.variant: "stepper"`) |
+| `Categorization` | `UTabs` (`UStepper` via `options.variant: "stepper"`, `UAccordion` via `options.variant: "accordion"`) |
 | `Label` | heading + `USeparator` |
 
 ### Customization

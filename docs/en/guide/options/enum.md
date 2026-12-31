@@ -111,6 +111,36 @@
 
 ---
 
+## Listbox — `UListbox`
+
+**Activation:** `options.format: "listbox"` on an `enum`, a `oneOf` of constants or an `array` of
+those values (multiple selection). Every option stays visible, with keyboard navigation; the
+`description` of each `oneOf` constant shows under its label. A required field is not emptied by
+a second click.
+
+### API
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `format` | `"listbox"` | — | **Required**. |
+| `filter` | `Boolean \| Object` | auto (> 7 options) | Filter field; an object is passed to its `UInput` (`placeholder`, `icon`…). |
+| `listbox` | `Object` | — | Pass-through → `UListbox` (`size`, `color`, `virtualize`…). |
+
+### Example
+
+```json
+{
+  "type": "Control",
+  "scope": "#/properties/country",
+  "options": {
+    "format": "listbox",
+    "filter": { "placeholder": "Search a country…" }
+  }
+}
+```
+
+---
+
 ## Multi-enum — `UCheckboxGroup`
 
 **Trigger:** schema `type: "array"` with `items.enum` or `items.oneOf`.
@@ -151,3 +181,4 @@
 
 - [Select](/en/playground#/?section=docs&example=nuxt-select)
 - [Radio & Multi-enum](/en/playground#/?section=docs&example=nuxt-radio)
+- [Listbox](/en/playground#/?section=docs&example=nuxt-listbox)

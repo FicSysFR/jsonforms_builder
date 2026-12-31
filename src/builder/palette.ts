@@ -106,6 +106,19 @@ export const createPaletteFields = (t: UiText = createUiText()): PaletteField[] 
     options: () => ({ slider: true }),
   },
   {
+    key: 'range',
+    label: t('jsonformsBuilder.builder.palette.field.range'),
+    icon: 'i-lucide-arrow-left-right',
+    group: 'Saisie',
+    schema: () => ({
+      type: 'array',
+      items: { type: 'integer', minimum: 0, maximum: 100 },
+      minItems: 2,
+      maxItems: 2,
+    }),
+    options: () => ({ slider: true }),
+  },
+  {
     key: 'pin',
     label: t('jsonformsBuilder.builder.palette.field.pin'),
     icon: 'i-lucide-rectangle-ellipsis',
@@ -164,6 +177,14 @@ export const createPaletteFields = (t: UiText = createUiText()): PaletteField[] 
     group: 'Choix',
     schema: () => ({ type: 'string', enum: ['Option A', 'Option B'] }),
     options: () => ({ format: 'select' }),
+  },
+  {
+    key: 'listbox',
+    label: t('jsonformsBuilder.builder.palette.field.listbox'),
+    icon: 'i-lucide-list-filter',
+    group: 'Choix',
+    schema: () => ({ type: 'string', enum: ['Option A', 'Option B', 'Option C'] }),
+    options: () => ({ format: 'listbox' }),
   },
   {
     key: 'tags',

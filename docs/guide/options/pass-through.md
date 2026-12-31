@@ -16,6 +16,7 @@ Tout objet placé sous la clé nommée dans `options` est **spread** sur le comp
 | `switch` | `USwitch` | boolean + `toggle` |
 | `checkboxGroup` | `UCheckboxGroup` | multi-enum |
 | `radioGroup` | `URadioGroup` | `format: "radio"` |
+| `listbox` | `UListbox` | `format: "listbox"` |
 | `select` | `USelect` | `format: "select"`, oneOf |
 | `selectMenu` | `USelectMenu` | enum par défaut |
 | `inputMenu` | `UInputMenu` | `api` |
@@ -31,6 +32,7 @@ Tout objet placé sous la clé nommée dans `options` est **spread** sur le comp
 | `editor` | `UEditor` | `wysiwyg` |
 | `card` | `UCard` | Group |
 | `tabs` | `UTabs` | Categorization |
+| `accordion` | `UAccordion` | Categorization + `variant: "accordion"` |
 | `stepper` | `UStepper` | Categorization + `variant: "stepper"` |
 
 Consultez la [doc Nuxt UI](https://ui.nuxt.com) pour la liste des props de chaque composant.

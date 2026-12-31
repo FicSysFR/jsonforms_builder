@@ -108,6 +108,42 @@ Stepper:
 
 ---
 
+## Accordion categorization — `UAccordion`
+
+**Activation:** `type: "Categorization"` with `options.variant: "accordion"`. Each `Category`
+becomes a collapsible panel; closed panels stay mounted and keep their state.
+
+### API (on Categorization)
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"accordion"` | — | **Required**. |
+| `multiple` | `Boolean` | `false` | Several panels open at once. |
+| `defaultOpen` | `"first" \| "all" \| "none" \| String[]` | `"first"` | Panels open on first render (category `queryId`s; `"all"` requires `multiple`). |
+| `accordion` | `Object` | — | Pass-through → `UAccordion`. |
+
+### API (on Category)
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `queryId` | `String` | index | Panel identifier, used by `defaultOpen`. |
+| `icon` | `String` | — | Panel icon (`i-lucide-user`…). |
+
+### Example
+
+```json
+{
+  "type": "Categorization",
+  "options": { "variant": "accordion", "multiple": true, "defaultOpen": ["company", "contact"] },
+  "elements": [
+    { "type": "Category", "label": "Company", "options": { "queryId": "company", "icon": "i-lucide-building-2" }, "elements": [] },
+    { "type": "Category", "label": "Contact", "options": { "queryId": "contact" }, "elements": [] }
+  ]
+}
+```
+
+---
+
 ## VerticalLayout / HorizontalLayout
 
 No dedicated domain options. The Tailwind theme is overridden through `options.styles` or `provide('styles', …)` (`verticalLayout` / `horizontalLayout`).
@@ -163,3 +199,5 @@ No dedicated domain options. The Tailwind theme is overridden through `options.s
 ## Playground
 
 → [Layouts](/en/playground#/?section=docs&example=nuxt-layouts)
+
+→ [Accordion](/en/playground#/?section=docs&example=nuxt-accordion)

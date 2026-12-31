@@ -8,9 +8,16 @@ import {
   uiTypeIs,
   type JsonSchema,
   type Tester,
-  type UISchemaElement,
 } from '@jsonforms/core'
 import { useUiControl } from '../utils'
+import {
+  isSliderOption,
+  resolveSliderMax,
+  resolveSliderMin,
+  resolveSliderStep,
+} from './sliderOptions'
+
+export * from './sliderOptions'
 
 type UiControlInput = Parameters<typeof useUiControl>[0]
 
@@ -18,18 +25,6 @@ type UseSliderControlOptions = {
   jsonFormsControl: UiControlInput
   clearValue: number
   debounceWait?: number
-}
-
-/**
- * Truthy `options.slider`: `true` activates the renderer; an object also activates
- * and is spread onto `USlider` via `uiProps('slider')`.
- *
- * Unlike stock JSON Forms `isRangeControl`, we do not require `schema.default`
- * (data can supply the initial value) and we accept object pass-through.
- */
-export const isSliderOption = (uischema: UISchemaElement): boolean => {
-  const slider = uischema.options?.slider
-  return slider === true || (typeof slider === 'object' && slider !== null)
 }
 
 export const isSliderControl: Tester = and(
@@ -54,21 +49,6 @@ export const createSliderAdaptTarget = (clearValue: number) => {
     const numeric = Number(value)
     return Number.isNaN(numeric) ? clearValue : numeric
   }
-}
-
-export const resolveSliderMin = (schemaMinimum: number | undefined): number => {
-  return schemaMinimum ?? 0
-}
-
-export const resolveSliderMax = (schemaMaximum: number | undefined): number => {
-  return schemaMaximum ?? 100
-}
-
-export const resolveSliderStep = (multipleOf: number | undefined, optionStep?: unknown): number => {
-  if (typeof optionStep === 'number' && Number.isFinite(optionStep) && optionStep > 0) {
-    return optionStep
-  }
-  return multipleOf ?? 1
 }
 
 export const useSliderControl = ({

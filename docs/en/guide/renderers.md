@@ -13,10 +13,12 @@ Schema / option → Nuxt UI component mapping.
 | `string` + `format: data-url` | `UFileUpload` | [File](./options/string#file-upload-—-ufileupload) |
 | `number` / `integer` | `UInputNumber` | [Numbers](./options/number) |
 | `number` + `options.slider` | `USlider` | [Slider](./options/number#slider-—-uslider) |
+| `array` of `number` + `options.slider` | `USlider` (range) | [Range slider](./options/number#range-slider-—-uslider-range) |
 | `number` + `options.format: rating` | `UInputRating` | [Rating](./options/number#rating-—-uinputrating) |
 | `boolean` | `UCheckbox` / `USwitch` | [Boolean](./options/boolean) |
 | `enum`, `oneOf` of constants (`const`, `title`) | `USelectMenu` (searchable) | [Enum](./options/enum) |
 | `enum` + `options.format: select` | `USelect` | [Select](./options/enum#select-no-search-—-uselect) |
+| `enum` / enum `array` + `options.format: listbox` | `UListbox` | [Listbox](./options/enum#listbox-—-ulistbox) |
 | `enum` + `options.format: radio` | `URadioGroup` | [Radio](./options/enum#radio-—-uradiogroup) |
 | `string` + `options.api` | `UInputMenu` | [Autocomplete](./options/string#autocomplete-api-—-uinputmenu) |
 | `format: date` / `date-time` / `time` | `UInputDate` / `UInputTime` | [Dates](./options/date) |
@@ -26,6 +28,7 @@ Schema / option → Nuxt UI component mapping.
 | `oneOf` / `anyOf` of variants | selector + sub-form | [oneOf](./options/array#oneof-anyof) |
 | `Group` | `UCard` | [Group](./options/layouts#group-—-ucard) |
 | `Categorization` | `UTabs` / `UStepper` | [Categorization](./options/layouts#categorization-—-utabs-ustepper) |
+| `Categorization` + `options.variant: accordion` | `UAccordion` | [Accordion](./options/layouts#accordion-categorization-—-uaccordion) |
 | `Label` | heading + `USeparator` | [Label](./options/layouts#label) |
 
 → [Full options API index](./options/) (Name / Type / Default / Description tables + examples, Quasar / Vuetify style).

@@ -108,6 +108,42 @@ Stepper :
 
 ---
 
+## Categorization en accordéon — `UAccordion`
+
+**Activation :** `type: "Categorization"` avec `options.variant: "accordion"`. Chaque `Category`
+devient un panneau repliable ; les panneaux fermés restent montés et gardent leur état.
+
+### API (sur Categorization)
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `"accordion"` | — | **Requis**. |
+| `multiple` | `Boolean` | `false` | Plusieurs panneaux ouverts à la fois. |
+| `defaultOpen` | `"first" \| "all" \| "none" \| String[]` | `"first"` | Panneaux ouverts au premier rendu (`queryId` des catégories ; `"all"` requiert `multiple`). |
+| `accordion` | `Object` | — | Pass-through → `UAccordion`. |
+
+### API (sur Category)
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `queryId` | `String` | index | Identifiant du panneau, utilisé par `defaultOpen`. |
+| `icon` | `String` | — | Icône du panneau (`i-lucide-user`…). |
+
+### Exemple
+
+```json
+{
+  "type": "Categorization",
+  "options": { "variant": "accordion", "multiple": true, "defaultOpen": ["company", "contact"] },
+  "elements": [
+    { "type": "Category", "label": "Entreprise", "options": { "queryId": "company", "icon": "i-lucide-building-2" }, "elements": [] },
+    { "type": "Category", "label": "Contact", "options": { "queryId": "contact" }, "elements": [] }
+  ]
+}
+```
+
+---
+
 ## VerticalLayout / HorizontalLayout
 
 Pas d’options métier dédiées. Le thème Tailwind se surcharge via `options.styles` ou `provide('styles', …)` (`verticalLayout` / `horizontalLayout`).

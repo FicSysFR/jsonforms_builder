@@ -38,6 +38,7 @@ Any example whose `name` starts with `nuxt-` automatically lands in **Documentat
 |---|---|---|
 | [Number](/en/playground#/?section=docs&example=nuxt-number) | `UInputNumber` | `step`, `inputNumber` |
 | [Slider](/en/playground#/?section=docs&example=nuxt-slider) | `USlider` | `slider`, `step`, `hideValue` |
+| [Range slider](/en/playground#/?section=docs&example=nuxt-range-slider) | `USlider` | `slider`, `minStepsBetweenThumbs`, `unit` |
 | [Rating](/en/playground#/?section=docs&example=nuxt-rating) | `UInputRating` | `format: rating`, `icon`, `hideValue` |
 | [Boolean](/en/playground#/?section=docs&example=nuxt-boolean) | `UCheckbox`, `USwitch` | `toggle`, `checkbox`, `switch` |
 
@@ -47,6 +48,7 @@ Any example whose `name` starts with `nuxt-` automatically lands in **Documentat
 |---|---|---|
 | [Select](/en/playground#/?section=docs&example=nuxt-select) | `USelect`, `USelectMenu` | `format: select` vs default (search) |
 | [Radio & Multi-enum](/en/playground#/?section=docs&example=nuxt-radio) | `URadioGroup`, `UCheckboxGroup` | `format: radio`, `vertical`, `radioGroup` |
+| [Listbox](/en/playground#/?section=docs&example=nuxt-listbox) | `UListbox` | `format: listbox`, `filter`, `listbox` |
 
 ### Dates
 
@@ -63,6 +65,7 @@ Any example whose `name` starts with `nuxt-` automatically lands in **Documentat
 | [Tags](/en/playground#/?section=docs&example=nuxt-tags) | `UInputTags` | `format: tags`, `delimiter` |
 | [Array](/en/playground#/?section=docs&example=nuxt-array) | Repeatable cards | `showSortButtons`, `elementLabelProp`, `detail` |
 | [Layouts](/en/playground#/?section=docs&example=nuxt-layouts) | `UCard`, `UTabs`, Label | `card`, `queryKey`, `level`, `separator` |
+| [Accordion](/en/playground#/?section=docs&example=nuxt-accordion) | `UAccordion` | `variant: accordion`, `multiple`, `defaultOpen` |
 
 ## Adding a showcase
 

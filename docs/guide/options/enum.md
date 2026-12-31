@@ -111,6 +111,36 @@
 
 ---
 
+## Listbox — `UListbox`
+
+**Activation :** `options.format: "listbox"` sur un `enum`, un `oneOf` de constantes ou un `array`
+de ces valeurs (sélection multiple). Toutes les options restent visibles, avec navigation au
+clavier ; la `description` de chaque constante `oneOf` s’affiche sous son libellé. Un champ requis
+ne se vide pas par un second clic.
+
+### API
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `format` | `"listbox"` | — | **Requis**. |
+| `filter` | `Boolean \| Object` | auto (> 7 options) | Champ de filtre ; un objet est passé à son `UInput` (`placeholder`, `icon`…). |
+| `listbox` | `Object` | — | Pass-through → `UListbox` (`size`, `color`, `virtualize`…). |
+
+### Exemple
+
+```json
+{
+  "type": "Control",
+  "scope": "#/properties/country",
+  "options": {
+    "format": "listbox",
+    "filter": { "placeholder": "Rechercher un pays…" }
+  }
+}
+```
+
+---
+
 ## Multi-enum — `UCheckboxGroup`
 
 **Activation :** schema `type: "array"` avec `items.enum` ou `items.oneOf`.
