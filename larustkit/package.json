@@ -1,0 +1,116 @@
+{
+  "name": "@ficsysfr/jsonforms_builder-larustkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React and Vue Inertia pages of the JSON Forms builder module for Larustkit (Laravel Rust)",
+  "repository": "https://github.com/FicSysFR/jsonforms_builder.git",
+  "homepage": "https://ficsysfr.github.io/jsonforms_builder/",
+  "author": "tacxou <12997062+tacxou@users.noreply.github.com> (https://github.com/tacxou)",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./react": {
+      "types": "./dist/types/larustkit/resources/js/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./vue": {
+      "types": "./dist/types/larustkit/resources/js/vue/index.d.ts",
+      "import": "./dist/vue/index.js"
+    },
+    "./styles/react.css": "./styles/react.css",
+    "./styles/vue.css": "./styles/vue.css"
+  },
+  "files": [
+    "dist/**/*",
+    "styles/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:react": "../node_modules/.bin/vite build --config vite.react.config.ts",
+    "build:vue": "../node_modules/.bin/vite build --config vite.vue.config.ts",
+    "typecheck:react": "../node_modules/.bin/tsc -p tsconfig.react.json --noEmit && ../node_modules/.bin/tsc -p resources/js/react/tsconfig.json --noEmit",
+    "typecheck:vue": "../node_modules/.bin/vue-tsc -p tsconfig.vue.json --noEmit",
+    "test:react": "../node_modules/.bin/vitest run --config vitest.react.config.ts",
+    "test:vue": "../node_modules/.bin/vitest run --config vitest.vue.config.ts"
+  },
+  "peerDependencies": {
+    "@ficsysfr/jsonforms_builder": "^2.2.0",
+    "@inertiajs/react": "^3.11.0",
+    "@inertiajs/vue3": "^3.11.0",
+    "@jsonforms/core": "^3.6.0",
+    "@jsonforms/react": "^3.6.0",
+    "@jsonforms/vue": "^3.6.0",
+    "@nuxt/ui": "^4.10.0",
+    "@tiptap/react": "^3.30.5",
+    "@tiptap/starter-kit": "^3.30.5",
+    "lucide-react": "^1.98.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.0",
+    "vue": "^3.5.1"
+  },
+  "peerDependenciesMeta": {
+    "@ficsysfr/jsonforms_builder": {
+      "optional": true
+    },
+    "@inertiajs/react": {
+      "optional": true
+    },
+    "@inertiajs/vue3": {
+      "optional": true
+    },
+    "@jsonforms/react": {
+      "optional": true
+    },
+    "@jsonforms/vue": {
+      "optional": true
+    },
+    "@nuxt/ui": {
+      "optional": true
+    },
+    "@tiptap/react": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "lucide-react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@inertiajs/react": "3.11.0",
+    "@inertiajs/vue3": "3.11.0",
+    "@jsonforms/react": "3.6.0",
+    "@tailwindcss/vite": "^4.3.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@tiptap/react": "^3.30.5",
+    "@tiptap/starter-kit": "^3.30.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "^5",
+    "@vue/test-utils": "2.4.6",
+    "lucide-react": "1.98.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

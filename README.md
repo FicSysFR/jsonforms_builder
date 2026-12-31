@@ -77,6 +77,12 @@ const definition = ref<Partial<FormDefinition>>({})
 
 Palette, drag-and-drop reorderable tree, property inspector, live preview, and JSON export. Raw JSON editing is left to the host app (Monaco, CodeMirror…).
 
+### Laravel Rust (Larustkit)
+
+[`larustkit/`](larustkit/README.md) is a Larustkit plugin that adds the builder to a Laravel Rust
+application: list, create, edit and fill forms through Inertia pages, in React or in Vue, both with
+Tailwind CSS 4. It is not published to npm or crates.io.
+
 ## Renderers
 
 | Schema / option | Nuxt UI component |

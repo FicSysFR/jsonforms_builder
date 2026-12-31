@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    // Same targets as the aliases of the Vite configurations.
+    "paths": {
+      "@ficsysfr/jsonforms_builder-larustkit/react": [
+        "../../dist/types/larustkit/resources/js/react/index.d.ts"
+      ],
+      "@ficsysfr/jsonforms_builder-larustkit/vue": [
+        "../../dist/types/larustkit/resources/js/vue/index.d.ts"
+      ],
+      "@ficsysfr/jsonforms_builder/*": ["../../../dist/*.d.ts"]
+    }
+  },
+  "include": ["resources/js", "vite.react.config.ts", "vite.vue.config.ts"]
+}

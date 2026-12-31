@@ -5,7 +5,7 @@ import {
   interpolateAjvErrorMessage,
   type AjvErrorMessageDict,
 } from './ajvErrorTranslations'
-import { getUiTranslations } from './ui'
+import { getUiTranslations } from './ui/messages'
 
 export type CreateJsonFormsTranslatorOptions = {
   /** Active locale (`fr`, `en`, `fr-FR`…). */

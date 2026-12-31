@@ -1,5 +1,5 @@
 import type { JsonSchema, UISchemaElement } from '@jsonforms/core'
-import type { FormDefinition } from './useFormBuilder'
+import type { FormDefinition } from './definition'
 
 /** Historical `localStorage` key, used by `<FormBuilder :storage-key="true">`. */
 export const DEFAULT_FORM_BUILDER_STORAGE_KEY = '@tacxou/jsonforms_builder:draft'

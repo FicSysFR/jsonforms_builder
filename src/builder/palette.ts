@@ -1,5 +1,5 @@
 import type { ControlElement, JsonSchema, UISchemaElement } from '@jsonforms/core'
-import { createUiText, type UiMessageKey, type UiText } from '../i18n/ui'
+import { createUiText, type UiMessageKey, type UiText } from '../i18n/ui/messages'
 
 /** Palette groups: stable French identifiers, displayed through {@link paletteGroupLabel}. */
 export type PaletteGroup = 'Saisie' | 'Choix' | 'Date & heure' | 'Structure'
