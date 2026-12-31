@@ -10,7 +10,7 @@ import {
   type RankedTester,
 } from '@jsonforms/core'
 import { computed } from 'vue'
-import { isArray, isEmpty, isString } from '../utils/lang'
+import { isArray, isEmpty, isEmptyChoice, isString } from '../utils/lang'
 import { determineClearValue, useUiControl } from '../utils'
 import type { useJsonFormsEnumControl } from '@jsonforms/vue'
 
@@ -41,7 +41,7 @@ type UseEnumSuggestionControlOptions = {
 }
 
 export const createEnumAdaptTarget = (clearValue: unknown) => {
-  return (value: unknown) => (isEmpty(value) ? clearValue : value)
+  return (value: unknown) => (isEmptyChoice(value) ? clearValue : value)
 }
 
 export const isArraySchemaControl = (control: JsonFormsEnumControl['control']['value']) => {

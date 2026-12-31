@@ -22,6 +22,12 @@ versioning follows [SemVer](https://semver.org/).
   `findWysiwygBlockAt`, `insertWysiwygBlockAfter` and `resolveWysiwygBlockEditor` are exported
   from `/advanced` for custom editors.
 
+### 🐛 Fixes
+
+- Typing `0` in a numeric field stores `0` instead of removing the property and emptying the
+  field. Enum, select, autocomplete and radio controls likewise keep `0`, `false` and `true`;
+  `null`, `undefined`, an empty string and `NaN` still clear the property (`7009d7c`).
+
 ### 📝 Documentation
 
 - Guides (FR/EN): block editing section, `blockEditor` option, `nuxt-wysiwyg-blocks` playground

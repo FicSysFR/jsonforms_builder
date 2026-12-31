@@ -254,6 +254,29 @@ test.describe('strict CSP recipe (no unsafe-inline, no unsafe-eval, no data: or 
     expect(edited.contacts).toHaveLength((after.contacts as unknown[]).length + 1)
   })
 
+  test('falsy values are kept in the data and in the field', async ({ page }) => {
+    await allowHostStyles(page)
+    await watch(page)
+    await open(page, 'validation=NoValidation')
+
+    await field(page, 'integer').fill('0')
+    await field(page, 'integer').blur()
+    await expect.poll(async () => (await formData(page)).integer).toBe(0)
+    await expect(field(page, 'integer')).toHaveValue('0')
+
+    await field(page, 'numericConstants').click()
+    await page.getByRole('option', { name: 'None' }).click()
+    await expect.poll(async () => (await formData(page)).numericConstants).toBe(0)
+    await expect(field(page, 'numericConstants')).toHaveText('None')
+
+    for (const value of [false, true]) {
+      const radio = page.getByRole('radio', { name: String(value), exact: true })
+      await radio.click()
+      await expect.poll(async () => (await formData(page)).radioBoolean).toBe(value)
+      await expect(radio).toBeChecked()
+    }
+  })
+
   test('the autocomplete queries its same-origin API under the policy', async ({ page }) => {
     await allowHostStyles(page)
     const watcher = await watch(page)
