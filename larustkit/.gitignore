@@ -1,0 +1,10 @@
+target/
+dist/
+node_modules/
+public/build/
+bootstrap/ssr/
+storage/
+.env
+*.tsbuildinfo
+auto-imports.d.ts
+components.d.ts
