@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "jsx": "react-jsx",
+    "strict": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    // The repository root: declarations of the shared `src/` modules are emitted next to these.
+    "rootDir": "..",
+    "outDir": "dist/types"
+  },
+  "include": ["resources/js/react", "resources/js/shared"],
+  // Tests are checked by `resources/js/react/tsconfig.json`: their declarations must not ship.
+  "exclude": ["resources/js/react/**/*.test.tsx", "resources/js/react/test"]
+}

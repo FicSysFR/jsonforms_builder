@@ -1,0 +1,53 @@
+/*
+ * Import after Tailwind CSS 4:
+ *
+ *   @import "tailwindcss";
+ *   @import "@ficsysfr/jsonforms_builder-larustkit/styles/react.css";
+ *
+ * Every color is a `--jfb-*` variable. Override them in the host's own (unlayered) CSS, for `:root`
+ * and for `.dark`. Without a `.dark` ancestor the light values apply.
+ */
+
+/* Tailwind skips node_modules unless a source is declared. */
+@source "../dist/react";
+
+@theme inline {
+  --color-jfb-surface: var(--jfb-surface);
+  --color-jfb-raised: var(--jfb-raised);
+  --color-jfb-text: var(--jfb-text);
+  --color-jfb-muted: var(--jfb-muted);
+  --color-jfb-border: var(--jfb-border);
+  --color-jfb-primary: var(--jfb-primary);
+  --color-jfb-on-primary: var(--jfb-on-primary);
+  --color-jfb-danger: var(--jfb-danger);
+  --color-jfb-on-danger: var(--jfb-on-danger);
+}
+
+@layer base {
+  :root {
+    --jfb-surface: #ffffff;
+    --jfb-raised: #f1f5f9;
+    --jfb-text: #0f172a;
+    --jfb-muted: #526077;
+    --jfb-border: #cbd5e1;
+    --jfb-primary: #1d4ed8;
+    --jfb-on-primary: #ffffff;
+    --jfb-danger: #b91c1c;
+    --jfb-on-danger: #ffffff;
+    /* Native pickers, scrollbars and selects follow this. */
+    --jfb-color-scheme: light;
+  }
+
+  .dark {
+    --jfb-surface: #0f172a;
+    --jfb-raised: #1e293b;
+    --jfb-text: #f1f5f9;
+    --jfb-muted: #a3b1c6;
+    --jfb-border: #475569;
+    --jfb-primary: #93c5fd;
+    --jfb-on-primary: #0f172a;
+    --jfb-danger: #fca5a5;
+    --jfb-on-danger: #450a0a;
+    --jfb-color-scheme: dark;
+  }
+}
