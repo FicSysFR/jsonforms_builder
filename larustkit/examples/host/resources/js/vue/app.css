@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "@ficsysfr/jsonforms_builder-larustkit/styles/vue.css";
+
+/* The library is aliased to the repository's build instead of being installed. */
+@source "../../../../../../dist";
