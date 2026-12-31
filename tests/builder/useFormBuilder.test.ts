@@ -113,6 +113,7 @@ describe('useFormBuilder', () => {
 
     api.undo()
     api.redo()
+    api.addContainer('Unknown', [], 0)
     api.remove([9])
     api.move([9], [], 0)
     api.updateProperty(['missing'], { title: 'Ignored' })
