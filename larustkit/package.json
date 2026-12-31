@@ -34,12 +34,12 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "build:react": "vite build --config vite.react.config.ts",
-    "build:vue": "vite build --config vite.vue.config.ts",
-    "typecheck:react": "tsc -p tsconfig.react.json --noEmit",
-    "typecheck:vue": "vue-tsc -p tsconfig.vue.json --noEmit",
-    "test:react": "vitest run --config vitest.react.config.ts",
-    "test:vue": "vitest run --config vitest.vue.config.ts"
+    "build:react": "../node_modules/.bin/vite build --config vite.react.config.ts",
+    "build:vue": "../node_modules/.bin/vite build --config vite.vue.config.ts",
+    "typecheck:react": "../node_modules/.bin/tsc -p tsconfig.react.json --noEmit && ../node_modules/.bin/tsc -p resources/js/react/tsconfig.json --noEmit",
+    "typecheck:vue": "../node_modules/.bin/vue-tsc -p tsconfig.vue.json --noEmit",
+    "test:react": "../node_modules/.bin/vitest run --config vitest.react.config.ts",
+    "test:vue": "../node_modules/.bin/vitest run --config vitest.vue.config.ts"
   },
   "peerDependencies": {
     "@ficsysfr/jsonforms_builder": "^2.2.0",

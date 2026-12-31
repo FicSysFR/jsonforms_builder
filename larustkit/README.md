@@ -154,6 +154,12 @@ export default defineConfig({
   contenu qu'il ne sait pas réécrire à l'identique (tableau, image, couleur, liste de tâches, trait
   horizontal enregistré en HTML par l'éditeur Vue…) s'affiche en lecture seule. Le Markdown se
   modifie en texte source.
+- **Options sans équivalent en React.** `options.api`, `allOf` et les options transmises aux composants
+  Nuxt UI ne sont pas pris en charge. L'inspecteur propose aussi des options sans effet :
+  `showUnfocusedDescription`, `queryKey`, et `months`, `weekNumbers` ou `locale` sur les champs date
+  natifs.
+- **Modifications non enregistrées.** Les deux interfaces demandent confirmation avant de quitter la
+  page, sauf avec les boutons précédent et suivant du navigateur.
 - **Zéro en Vue.** Avec la version actuelle de `@ficsysfr/jsonforms_builder`, saisir `0` dans un
   champ numérique efface la valeur. React enregistre `0`.
 
@@ -168,6 +174,7 @@ cargo test -p larustkit-jsonforms-builder --features tenancy
 cargo test -p jsonforms-builder-organization-host
 cargo test -p jsonforms-builder-host
 
+# Outils installés à la racine du dépôt : `yarn install` y est nécessaire aussi.
 yarn typecheck:react && yarn test:react
 yarn typecheck:vue && yarn test:vue
 ```
