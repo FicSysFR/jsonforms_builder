@@ -1,6 +1,6 @@
 import { Generate, type JsonSchema, type UISchemaElement } from '@jsonforms/core'
-import { createUiText, type UiText } from '../i18n/ui'
-import { createEmptyDefinition, type FormDefinition } from './useFormBuilder'
+import { createUiText, type UiText } from '../i18n/ui/messages'
+import { createEmptyDefinition, type FormDefinition } from './definition'
 
 export class FormImportError extends Error {
   constructor(message: string) {

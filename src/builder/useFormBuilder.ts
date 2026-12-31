@@ -1,65 +1,35 @@
 import { computed, ref, type Ref } from 'vue'
-import type { ControlElement, JsonSchema, UISchemaElement } from '@jsonforms/core'
-import type { UiText } from '../i18n/ui'
-import { createControl, findPaletteContainer, findPaletteField } from './palette'
+import type { ControlElement } from '@jsonforms/core'
+import type { UiText } from '../i18n/ui/messages'
 import {
-  addSchemaProperty,
+  addContainerToDefinition,
+  addFieldToDefinition,
+  createEmptyDefinition,
+  removeFromDefinition,
+  updateControlInDefinition,
+  updatePropertyInDefinition,
+  updateScopeInDefinition,
+  type FormDefinition,
+} from './definition'
+import {
   getElementAt,
-  getSchemaPropertyAtPath,
-  insertElementAt,
   isSamePath,
   isSchemaPropertyRequiredAtPath,
   moveElement,
-  moveSchemaPropertyPath,
-  parsePropertyPathInput,
   propertyPathFromScope,
-  propertyPathKey,
-  removeElementAt,
-  removeSchemaPropertyAtPath,
-  scopeFromPropertyPath,
-  setSchemaPropertyAtPath,
   setSchemaPropertyRequiredAtPath,
   shiftElement,
-  slugifyPropertyName,
   updateElementAt,
   type ElementPath,
   type SchemaFragment,
 } from './tree'
 
-export interface FormDefinition {
-  schema: JsonSchema
-  uischema: UISchemaElement
-}
-
-export const createEmptyDefinition = (): FormDefinition => ({
-  schema: { type: 'object', properties: {} },
-  uischema: { type: 'VerticalLayout', elements: [] } as UISchemaElement,
-})
-
-/** All properties declared at the root of the schema. */
-export const listPropertyNames = (schema: JsonSchema): string[] =>
-  Object.keys(schema.properties ?? {})
-
-/**
- * Collects property paths still referenced by at least one `Control` in the tree.
- *
- * Keys are `propertyPathKey` values (`a`, `a/b`, …). Used to find orphaned properties
- * after removing a container: removing a group takes its fields, and leaving their
- * properties in the schema would produce data the form can no longer display.
- */
-export const collectReferencedProperties = (element: UISchemaElement | undefined): string[] => {
-  if (!element) {
-    return []
-  }
-
-  const path = propertyPathFromScope((element as ControlElement).scope)
-  const children = (element as { elements?: UISchemaElement[] }).elements ?? []
-
-  return [
-    ...(path ? [propertyPathKey(path)] : []),
-    ...children.flatMap(collectReferencedProperties),
-  ]
-}
+export {
+  collectReferencedProperties,
+  createEmptyDefinition,
+  listPropertyNames,
+  type FormDefinition,
+} from './definition'
 
 const HISTORY_LIMIT = 50
 
@@ -131,33 +101,20 @@ export const useFormBuilder = (initial?: Partial<FormDefinition>, t?: UiText) =>
 
   /** Adds a palette field: property in the schema + `Control` in the uischema. */
   const addField = (paletteKey: string, parentPath: ElementPath, index: number) => {
-    const field = findPaletteField(paletteKey, t)
-    if (!field) return
+    const added = addFieldToDefinition(definition.value, paletteKey, parentPath, index, t)
+    if (!added) return
 
-    const name = slugifyPropertyName(field.label, listPropertyNames(definition.value.schema))
-
-    const property = { title: field.label, ...field.schema() }
-    const element = field.createElement?.(name) ?? createControl(name, field.options?.())
-
-    commit({
-      schema: addSchemaProperty(definition.value.schema, name, property),
-      uischema: insertElementAt(definition.value.uischema, parentPath, index, element),
-    })
-
-    select([...parentPath, index])
+    commit(added.definition)
+    select(added.path)
   }
 
   /** Adds a container (layout, group, tabs, title). */
   const addContainer = (paletteKey: string, parentPath: ElementPath, index: number) => {
-    const container = findPaletteContainer(paletteKey, t)
-    if (!container) return
+    const added = addContainerToDefinition(definition.value, paletteKey, parentPath, index, t)
+    if (!added) return
 
-    commit({
-      schema: definition.value.schema,
-      uischema: insertElementAt(definition.value.uischema, parentPath, index, container.create()),
-    })
-
-    select([...parentPath, index])
+    commit(added.definition)
+    select(added.path)
   }
 
   /**
@@ -165,23 +122,10 @@ export const useFormBuilder = (initial?: Partial<FormDefinition>, t?: UiText) =>
    * including those of its descendants.
    */
   const remove = (path: ElementPath) => {
-    const element = getElementAt(definition.value.uischema, path)
-    if (!element) return
+    const next = removeFromDefinition(definition.value, path)
+    if (!next) return
 
-    const uischema = removeElementAt(definition.value.uischema, path)
-    const stillReferenced = new Set(collectReferencedProperties(uischema))
-
-    let schema = definition.value.schema
-    for (const key of new Set(collectReferencedProperties(element))) {
-      if (stillReferenced.has(key)) {
-        continue
-      }
-
-      const propertyPath = key.split('/')
-      schema = removeSchemaPropertyAtPath(schema, propertyPath)
-    }
-
-    commit({ schema, uischema })
+    commit(next)
 
     if (selectedPath.value && isSamePath(selectedPath.value, path)) {
       select(null)
@@ -221,21 +165,8 @@ export const useFormBuilder = (initial?: Partial<FormDefinition>, t?: UiText) =>
    * max length without leaving `"maximum": null` in the schema.
    */
   const updateProperty = (propertyPath: string[], patch: SchemaFragment) => {
-    const current = getSchemaPropertyAtPath(definition.value.schema, propertyPath)
-    if (!current) return
-
-    const merged: SchemaFragment = { ...current, ...patch }
-
-    for (const [key, value] of Object.entries(patch)) {
-      if (value === undefined) {
-        delete merged[key]
-      }
-    }
-
-    commit({
-      schema: setSchemaPropertyAtPath(definition.value.schema, propertyPath, merged),
-      uischema: definition.value.uischema,
-    })
+    const next = updatePropertyInDefinition(definition.value, propertyPath, patch)
+    if (next) commit(next)
   }
 
   /**
@@ -248,21 +179,14 @@ export const useFormBuilder = (initial?: Partial<FormDefinition>, t?: UiText) =>
     elementPatch: Record<string, unknown>,
     propertyPatch: SchemaFragment,
   ) => {
-    const current = getSchemaPropertyAtPath(definition.value.schema, propertyPath)
-    if (!current) return
-
-    const merged: SchemaFragment = { ...current, ...propertyPatch }
-
-    for (const [key, value] of Object.entries(propertyPatch)) {
-      if (value === undefined) {
-        delete merged[key]
-      }
-    }
-
-    commit({
-      schema: setSchemaPropertyAtPath(definition.value.schema, propertyPath, merged),
-      uischema: updateElementAt(definition.value.uischema, path, elementPatch),
-    })
+    const next = updateControlInDefinition(
+      definition.value,
+      path,
+      propertyPath,
+      elementPatch,
+      propertyPatch,
+    )
+    if (next) commit(next)
   }
 
   /**
@@ -270,36 +194,8 @@ export const useFormBuilder = (initial?: Partial<FormDefinition>, t?: UiText) =>
    * Moves the schema property when the previous path was valid.
    */
   const updateScope = (elementPath: ElementPath, rawPath: string) => {
-    const nextPath = parsePropertyPathInput(rawPath)
-    if (!nextPath) {
-      return
-    }
-
-    const element = getElementAt(definition.value.uischema, elementPath) as
-      | ControlElement
-      | undefined
-    if (!element || typeof (element as { scope?: string }).scope !== 'string') {
-      return
-    }
-
-    const previousPath = propertyPathFromScope(element.scope)
-    const nextScope = scopeFromPropertyPath(nextPath)
-
-    if (element.scope === nextScope) {
-      return
-    }
-
-    let schema = definition.value.schema
-    if (previousPath) {
-      schema = moveSchemaPropertyPath(schema, previousPath, nextPath)
-    } else if (!getSchemaPropertyAtPath(schema, nextPath)) {
-      schema = setSchemaPropertyAtPath(schema, nextPath, { type: 'string' })
-    }
-
-    commit({
-      schema,
-      uischema: updateElementAt(definition.value.uischema, elementPath, { scope: nextScope }),
-    })
+    const next = updateScopeInDefinition(definition.value, elementPath, rawPath)
+    if (next) commit(next)
   }
 
   const setRequired = (propertyPath: string[], required: boolean) => {
