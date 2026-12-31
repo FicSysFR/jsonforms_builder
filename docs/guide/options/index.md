@@ -17,12 +17,12 @@ Chaque section se termine par un ou plusieurs **exemples** JSON prêts à coller
 |---|---|
 | Options communes (tous les champs) | [Communes](./common) |
 | String, textarea, password, pin, color, file, API, WYSIWYG | [Texte & médias](./string) |
-| Number, slider, rating | [Nombres](./number) |
+| Number, slider, range slider, rating | [Nombres](./number) |
 | Boolean | [Booléen](./boolean) |
-| Enum, select, radio, multi-enum | [Enumérations](./enum) |
+| Enum, select, radio, listbox, multi-enum | [Enumérations](./enum) |
 | Date, time, calendar | [Dates](./date) |
 | Array, tags, object, oneOf | [Tableaux & objets](./array) |
-| Group, Categorization, Label | [Layouts](./layouts) |
+| Group, Categorization (onglets, stepper, accordéon), Label | [Layouts](./layouts) |
 | Pass-through Nuxt UI (`input`, `formField`, …) | [Pass-through](./pass-through) |
 
 ## Emplacement

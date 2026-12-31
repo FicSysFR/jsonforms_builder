@@ -107,6 +107,7 @@ export const WYSIWYG_ICONS = [
 
 /** Visual form builder (`<FormBuilder>`), including the preview chrome. */
 export const BUILDER_ICONS = [
+  'i-lucide-arrow-left-right',
   'i-lucide-box',
   'i-lucide-braces',
   'i-lucide-calendar',
@@ -127,6 +128,7 @@ export const BUILDER_ICONS = [
   'i-lucide-heading',
   'i-lucide-key-round',
   'i-lucide-list',
+  'i-lucide-list-filter',
   'i-lucide-list-checks',
   'i-lucide-mail',
   'i-lucide-palette',

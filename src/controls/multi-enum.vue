@@ -24,25 +24,16 @@ import {
   type ControlElement,
   type JsonFormsRendererRegistryEntry,
   and,
-  hasType,
   rankWith,
   schemaMatches,
   uiTypeIs,
-  type JsonSchema,
 } from '@jsonforms/core'
 import { computed, defineComponent } from 'vue'
 import { rendererProps, useJsonFormsMultiEnumControl, type RendererProps } from '@jsonforms/vue'
 import UCheckboxGroup from '@nuxt/ui/components/CheckboxGroup.vue'
 import { ControlWrapper } from '../common'
 import { useUiControl } from '../utils'
-
-/** `items: { oneOf: [{ const: 'foo' }, …] }` — the "rich" enum form, with titles. */
-const hasOneOfItems = (schema: JsonSchema): boolean =>
-  Array.isArray(schema.oneOf) && schema.oneOf.every((entry) => entry.const !== undefined)
-
-/** `items: { type: 'string', enum: [...] }` — the simple enum form. */
-const hasEnumItems = (schema: JsonSchema): boolean =>
-  schema.type === 'string' && Array.isArray(schema.enum)
+import { diffSelection, isEnumArraySchema } from '../composables'
 
 /**
  * MultiEnumControlRenderer
@@ -81,18 +72,14 @@ const controlRenderer = defineComponent({
         return
       }
       const path = control.control.value.path
-      const before = selected.value
+      const { added, removed } = diffSelection(selected.value, next)
 
-      for (const value of next) {
-        if (!before.includes(value)) {
-          jsonFormsControl.addItem?.(path, value)
-        }
+      for (const value of added) {
+        jsonFormsControl.addItem?.(path, value)
       }
 
-      for (const value of before) {
-        if (!next.includes(value)) {
-          jsonFormsControl.removeItem?.(path, value)
-        }
+      for (const value of removed) {
+        jsonFormsControl.removeItem?.(path, value)
       }
     }
 
@@ -108,20 +95,6 @@ export const entry: JsonFormsRendererRegistryEntry = {
    * Rank 5, above the array renderer (2) and `enum-and-suggestion` (2): an array with
    * constrained values must render as checkboxes, not as free-text entries.
    */
-  tester: rankWith(
-    5,
-    and(
-      uiTypeIs('Control'),
-      schemaMatches((schema) => {
-        if (!hasType(schema, 'array') || Array.isArray(schema.items)) {
-          return false
-        }
-
-        const items = schema.items ?? {}
-
-        return hasOneOfItems(items) || hasEnumItems(items)
-      }),
-    ),
-  ),
+  tester: rankWith(5, and(uiTypeIs('Control'), schemaMatches(isEnumArraySchema))),
 }
 </script>

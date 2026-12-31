@@ -661,8 +661,8 @@ const LAYOUTS: ApiPropGroup = {
   props: [
     {
       name: 'variant',
-      type: '"stepper"',
-      description: 'Categorization : stepper au lieu des tabs.',
+      type: '"stepper" | "accordion"',
+      description: 'Categorization : stepper ou accordéon au lieu des tabs.',
     },
     {
       name: 'queryKey',
@@ -697,6 +697,94 @@ const LAYOUTS: ApiPropGroup = {
       type: 'Boolean',
       default: 'true',
       description: 'Label — affiche USeparator.',
+    },
+  ],
+}
+
+const RANGE_SLIDER: ApiPropGroup = {
+  title: 'Range slider — USlider (plage)',
+  props: [
+    {
+      name: 'slider',
+      type: 'Boolean | Object',
+      description:
+        'Requis sur un array de nombres — true active la plage ; un objet est spread sur USlider.',
+    },
+    {
+      name: 'step',
+      type: 'Number',
+      description: 'Pas du curseur (prioritaire sur items.multipleOf).',
+    },
+    {
+      name: 'minStepsBetweenThumbs',
+      type: 'Number',
+      default: '0',
+      description: 'Écart minimal entre deux poignées, en nombre de pas.',
+    },
+    {
+      name: 'unit',
+      type: 'String',
+      description: 'Suffixe du libellé de valeur (ex. €, ans).',
+    },
+    {
+      name: 'hideValue',
+      type: 'Boolean',
+      description: 'Masque le libellé « bas – haut » à droite.',
+    },
+  ],
+}
+
+const LISTBOX: ApiPropGroup = {
+  title: 'Listbox — UListbox',
+  props: [
+    {
+      name: 'format',
+      type: '"listbox"',
+      description: 'Requis — enum, oneOf de constantes ou array d’enum (sélection multiple).',
+    },
+    {
+      name: 'filter',
+      type: 'Boolean | Object',
+      default: 'auto (> 7 options)',
+      description: 'Champ de filtre ; un objet est passé à l’UInput (placeholder, icon…).',
+    },
+    {
+      name: 'listbox',
+      type: 'Object',
+      description: 'Pass-through → UListbox (size, color, virtualize…).',
+    },
+  ],
+}
+
+const ACCORDION: ApiPropGroup = {
+  title: 'Categorization accordéon — UAccordion',
+  props: [
+    {
+      name: 'variant',
+      type: '"accordion"',
+      description: 'Requis sur Categorization — un panneau repliable par catégorie.',
+    },
+    {
+      name: 'multiple',
+      type: 'Boolean',
+      default: 'false',
+      description: 'Plusieurs panneaux ouverts à la fois.',
+    },
+    {
+      name: 'defaultOpen',
+      type: '"first" | "all" | "none" | String[]',
+      default: '"first"',
+      description: 'Panneaux ouverts au premier rendu (queryId des catégories).',
+    },
+    {
+      name: 'icon',
+      type: 'String',
+      description: 'Sur Category — icône du panneau.',
+    },
+    {
+      name: 'accordion',
+      type: 'Object',
+      description: 'Pass-through → UAccordion.',
     },
   ],
 }
@@ -747,6 +835,9 @@ export const API_BY_EXAMPLE: Record<string, ApiPropGroup[]> = {
   'nuxt-dates': [COMMON_OPTIONS, DATE],
   'nuxt-calendar': [COMMON_OPTIONS, CALENDAR, DATE],
   'nuxt-date-ranges': [COMMON_OPTIONS, CALENDAR, DATE],
+  'nuxt-range-slider': [COMMON_OPTIONS, RANGE_SLIDER],
+  'nuxt-listbox': [COMMON_OPTIONS, LISTBOX],
+  'nuxt-accordion': [ACCORDION, LAYOUTS],
 }
 
 /** Fallback groups when a docs example has no dedicated mapping. */

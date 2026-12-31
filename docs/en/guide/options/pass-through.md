@@ -16,6 +16,7 @@ Any object placed under the named key in `options` is **spread** onto the target
 | `switch` | `USwitch` | boolean + `toggle` |
 | `checkboxGroup` | `UCheckboxGroup` | multi-enum |
 | `radioGroup` | `URadioGroup` | `format: "radio"` |
+| `listbox` | `UListbox` | `format: "listbox"` |
 | `select` | `USelect` | `format: "select"`, oneOf |
 | `selectMenu` | `USelectMenu` | enum by default |
 | `inputMenu` | `UInputMenu` | `api` |
@@ -31,6 +32,7 @@ Any object placed under the named key in `options` is **spread** onto the target
 | `editor` | `UEditor` | `wysiwyg` |
 | `card` | `UCard` | Group |
 | `tabs` | `UTabs` | Categorization |
+| `accordion` | `UAccordion` | Categorization + `variant: "accordion"` |
 | `stepper` | `UStepper` | Categorization + `variant: "stepper"` |
 
 See the [Nuxt UI docs](https://ui.nuxt.com) for each component’s prop list.

@@ -13,6 +13,7 @@ export type BuilderControlKind =
   | 'file'
   | 'number'
   | 'slider'
+  | 'range'
   | 'rating'
   | 'boolean'
   | 'enum'
@@ -59,11 +60,16 @@ export const resolveControlKind = (
   }
 
   if (options.slider === true || (typeof options.slider === 'object' && options.slider)) {
-    return 'slider'
+    return schema.type === 'array' ? 'range' : 'slider'
   }
 
   const optionFormat = typeof options.format === 'string' ? options.format : undefined
   const schemaFormat = typeof schema.format === 'string' ? schema.format : undefined
+
+  // A listbox edits the same closed list as the menus: reuse their inspector.
+  if (optionFormat === 'listbox') {
+    return schema.type === 'array' ? 'multi-enum' : 'enum'
+  }
 
   if (optionFormat === 'pin') return 'pin'
   if (optionFormat === 'rating') return 'rating'

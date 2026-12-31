@@ -93,10 +93,51 @@ With Nuxt UI props + a decimal step:
 }
 ```
 
+## Range slider — `USlider` (range)
+
+**Activation:** `options.slider` on an `array` of `number` / `integer` (not a tuple). Bounds and
+step are read from `items` (`minimum`, `maximum` — 0–100 by default —, `multipleOf`). Two thumbs
+by default; `minItems === maxItems` sets their count (three for low / target / high). The stored
+value is always sorted.
+
+### API
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `slider` | `Boolean \| Object` | — | **Required**. An object is spread onto `USlider` (`size`, `color`…). |
+| `step` | `Number` | `items.multipleOf` or `1` | Slider step. |
+| `minStepsBetweenThumbs` | `Number` | `0` | Minimum gap between two thumbs, in steps. |
+| `unit` | `String` | — | Suffix of the value label (`250 – 750 €`). |
+| `hideValue` | `Boolean` | `false` | Hides the label on the right (tooltip kept). |
+
+### Example
+
+```json
+{
+  "budget": {
+    "type": "array",
+    "items": { "type": "number", "minimum": 0, "maximum": 1000, "multipleOf": 50 },
+    "minItems": 2,
+    "maxItems": 2
+  }
+}
+```
+
+```json
+{
+  "type": "Control",
+  "scope": "#/properties/budget",
+  "options": { "slider": true, "unit": "€", "minStepsBetweenThumbs": 2 }
+}
+```
+
+---
+
 ## Playground
 
 - [Number](/en/playground#/?section=docs&example=nuxt-number)
 - [Slider](/en/playground#/?section=docs&example=nuxt-slider)
+- [Range slider](/en/playground#/?section=docs&example=nuxt-range-slider)
 - [Rating](/en/playground#/?section=docs&example=nuxt-rating)
 
 ---

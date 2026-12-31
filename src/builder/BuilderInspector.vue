@@ -632,8 +632,10 @@ export default defineComponent({
 
     const showsPlaceholder = computed(
       () =>
+        options.value.format !== 'listbox' &&
         controlKind.value !== 'boolean' &&
         controlKind.value !== 'slider' &&
+        controlKind.value !== 'range' &&
         controlKind.value !== 'rating' &&
         controlKind.value !== 'wysiwyg' &&
         controlKind.value !== 'array' &&
@@ -666,11 +668,13 @@ export default defineComponent({
       { label: t('jsonformsBuilder.builder.inspector.presentationMenu'), value: 'menu' },
       { label: t('jsonformsBuilder.builder.inspector.presentationSelect'), value: 'select' },
       { label: t('jsonformsBuilder.builder.inspector.presentationRadio'), value: 'radio' },
+      { label: t('jsonformsBuilder.builder.inspector.presentationListbox'), value: 'listbox' },
     ])
 
     const enumPresentation = computed(() => {
       if (controlKind.value === 'radio' || options.value.format === 'radio') return 'radio'
       if (controlKind.value === 'select' || options.value.format === 'select') return 'select'
+      if (options.value.format === 'listbox') return 'listbox'
       return 'menu'
     })
 

@@ -30,6 +30,10 @@ import FileUploadControlRenderer, {
 } from './file-upload.vue'
 import CalendarControlRenderer, { entry as calendarControlRendererEntry } from './calendar.vue'
 import SelectControlRenderer, { entry as selectControlRendererEntry } from './select.vue'
+import RangeSliderControlRenderer, {
+  entry as rangeSliderControlRendererEntry,
+} from './range-slider.vue'
+import ListboxControlRenderer, { entry as listboxControlRendererEntry } from './listbox.vue'
 
 export {
   ControlWrapper,
@@ -56,6 +60,8 @@ export {
   FileUploadControlRenderer,
   CalendarControlRenderer,
   SelectControlRenderer,
+  RangeSliderControlRenderer,
+  ListboxControlRenderer,
 }
 
 // `rendererEntry` pairs each entry with the component's default export — see its doc:
@@ -84,4 +90,6 @@ export const controlsRenderers = [
   rendererEntry(fileUploadControlRendererEntry, FileUploadControlRenderer),
   rendererEntry(calendarControlRendererEntry, CalendarControlRenderer),
   rendererEntry(selectControlRendererEntry, SelectControlRenderer),
+  rendererEntry(rangeSliderControlRendererEntry, RangeSliderControlRenderer),
+  rendererEntry(listboxControlRendererEntry, ListboxControlRenderer),
 ]

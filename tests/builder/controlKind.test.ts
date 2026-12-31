@@ -6,6 +6,9 @@ describe('resolveControlKind', () => {
   it('detects option-driven renderers first', () => {
     expect(resolveControlKind({ type: 'string' }, { multi: true })).toBe('textarea')
     expect(resolveControlKind({ type: 'integer' }, { slider: true })).toBe('slider')
+    expect(
+      resolveControlKind({ type: 'array', items: { type: 'number' } }, { slider: { size: 'sm' } }),
+    ).toBe('range')
     expect(resolveControlKind({ type: 'string' }, { format: 'pin' })).toBe('pin')
     expect(resolveControlKind({ type: 'integer' }, { format: 'rating' })).toBe('rating')
     expect(
@@ -31,6 +34,13 @@ describe('resolveControlKind', () => {
     expect(resolveControlKind(schema)).toBe('enum')
     expect(resolveControlKind(schema, { format: 'radio' })).toBe('radio')
     expect(resolveControlKind(schema, { format: 'select' })).toBe('select')
+    expect(resolveControlKind(schema, { format: 'listbox' })).toBe('enum')
+    expect(
+      resolveControlKind(
+        { type: 'array', items: { type: 'string', enum: ['a', 'b'] } },
+        { format: 'listbox' },
+      ),
+    ).toBe('multi-enum')
   })
 
   it('detects arrays', () => {
