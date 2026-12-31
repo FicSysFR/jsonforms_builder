@@ -237,6 +237,7 @@ test.describe('strict CSP recipe (no unsafe-inline, no unsafe-eval, no data: or 
       'pin',
       'color',
       'slider',
+      'range',
       'rating',
       'checkbox',
       'toggle',
@@ -275,6 +276,39 @@ test.describe('strict CSP recipe (no unsafe-inline, no unsafe-eval, no data: or 
       await expect.poll(async () => (await formData(page)).radioBoolean).toBe(value)
       await expect(radio).toBeChecked()
     }
+  })
+
+  test('range slider, listbox and accordion edit the data', async ({ page }) => {
+    await allowHostStyles(page)
+    const watcher = await watch(page)
+    await open(page, 'validation=NoValidation')
+    const form = page.locator('#form')
+
+    const low = form.locator('[role=slider][aria-valuenow="2"][aria-valuemax="10"]')
+    await low.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect.poll(async () => (await formData(page)).range).toEqual([3, 8])
+
+    await expect(form.getByText('Up to three users')).toBeVisible()
+    const free = form.getByRole('option', { name: 'Free plan' })
+    await free.click()
+    await expect.poll(async () => (await formData(page)).listbox).toBe(0)
+    await expect(free).toHaveAttribute('aria-selected', 'true')
+
+    await form.getByRole('option', { name: 'alerts' }).click()
+    await form.getByRole('option', { name: 'forms' }).click()
+    await expect.poll(async () => (await formData(page)).listboxMany).toEqual(['alerts'])
+
+    await page.getByRole('tab', { name: 'Structures' }).click()
+    await expect(field(page, 'openPanel')).toBeVisible()
+    await expect(field(page, 'foldedPanel')).toBeHidden()
+    await form.getByRole('button', { name: 'Folded panel' }).click()
+    await field(page, 'foldedPanel').fill('edited')
+    await expect(field(page, 'openPanel')).toBeHidden()
+    await expect.poll(async () => (await formData(page)).foldedPanel).toBe('edited')
+
+    expect(await watcher.violations()).toEqual([])
+    expect(watcher.errors).toEqual([])
   })
 
   test('the autocomplete queries its same-origin API under the policy', async ({ page }) => {

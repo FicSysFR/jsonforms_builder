@@ -17,6 +17,12 @@ export const schema: JsonSchema = {
     fixed: { type: 'string', const: 'fixed value' },
     integer: { type: 'integer' },
     slider: { type: 'number', minimum: 0, maximum: 10 },
+    range: {
+      type: 'array',
+      items: { type: 'number', minimum: 0, maximum: 10 },
+      minItems: 2,
+      maxItems: 2,
+    },
     rating: { type: 'integer', maximum: 5 },
     checkbox: { type: 'boolean' },
     toggle: { type: 'boolean' },
@@ -40,6 +46,17 @@ export const schema: JsonSchema = {
       type: 'array',
       uniqueItems: true,
       items: { type: 'string', enum: ['red', 'green', 'blue'] },
+    },
+    listbox: {
+      oneOf: [
+        { const: 0, title: 'Free plan', description: 'Up to three users' },
+        { const: 10, title: 'Team plan' },
+      ],
+    },
+    listboxMany: {
+      type: 'array',
+      uniqueItems: true,
+      items: { type: 'string', enum: ['forms', 'reports', 'alerts'] },
     },
     tags: { type: 'array', items: { type: 'string' } },
     date: { type: 'string', format: 'date' },
@@ -73,6 +90,8 @@ export const schema: JsonSchema = {
       type: 'array',
       items: { type: 'object', properties: { label: { type: 'string' } } },
     },
+    openPanel: { type: 'string' },
+    foldedPanel: { type: 'string' },
   },
 }
 
@@ -121,6 +140,7 @@ export const buildUischema = ({ schemaRule = false } = {}) =>
             elements: [
               control('integer'),
               control('slider', { slider: true }),
+              control('range', { slider: true }),
               control('rating', { format: 'rating' }),
             ],
           },
@@ -133,6 +153,8 @@ export const buildUischema = ({ schemaRule = false } = {}) =>
           control('numericConstants'),
           control('radioBoolean', { format: 'radio' }),
           control('multiEnum'),
+          control('listbox', { format: 'listbox' }),
+          control('listboxMany', { format: 'listbox', filter: true }),
           control('tags', { format: 'tags' }),
         ],
       },
@@ -155,6 +177,14 @@ export const buildUischema = ({ schemaRule = false } = {}) =>
           control('variant'),
           control('merged'),
           { type: 'ListWithDetail', scope: '#/properties/items' },
+          {
+            type: 'Categorization',
+            options: { variant: 'accordion' },
+            elements: [
+              { type: 'Category', label: 'Open panel', elements: [control('openPanel')] },
+              { type: 'Category', label: 'Folded panel', elements: [control('foldedPanel')] },
+            ],
+          },
         ],
       },
     ],
@@ -171,6 +201,7 @@ export const data = {
   fixed: 'fixed value',
   integer: 3,
   slider: 4,
+  range: [2, 8],
   rating: 2,
   checkbox: false,
   toggle: true,
@@ -181,6 +212,8 @@ export const data = {
   numericConstants: 2,
   radioBoolean: true,
   multiEnum: ['red'],
+  listbox: 10,
+  listboxMany: ['forms'],
   tags: ['one'],
   date: '2026-11-17',
   dateTime: '2026-11-17T10:30:00+05:30',
@@ -191,4 +224,6 @@ export const data = {
   variant: { first: 'Ada' },
   merged: { a: 'a', b: 'b' },
   items: [{ label: 'first' }, { label: 'second' }],
+  openPanel: 'visible',
+  foldedPanel: 'folded',
 }
