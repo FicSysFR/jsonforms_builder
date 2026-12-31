@@ -21,6 +21,14 @@ describe('createEnumAdaptTarget', () => {
 
     expect(adapt('')).toBeUndefined()
   })
+
+  it.each([0, false, true])('keeps %s, a legitimate enum value', (value) => {
+    expect(createEnumAdaptTarget('cleared')(value)).toBe(value)
+  })
+
+  it.each([null, undefined, '', Number.NaN, []])('clears %s', (value) => {
+    expect(createEnumAdaptTarget('cleared')(value)).toBe('cleared')
+  })
 })
 
 describe('isArraySchemaControl', () => {

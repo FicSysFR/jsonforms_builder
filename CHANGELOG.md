@@ -21,7 +21,6 @@ versioning follows [SemVer](https://semver.org/).
 - `buildWysiwygBlockMenu`, `runWysiwygBlockAction`, `createWysiwygBlockPlaceholder`,
   `findWysiwygBlockAt`, `insertWysiwygBlockAfter` and `resolveWysiwygBlockEditor` are exported
   from `/advanced` for custom editors.
-
 - Range slider: an `array` of numbers marked `options.slider` renders as a multi-thumb `USlider`
   instead of repeatable cards. Bounds and step come from `items`, `minItems === maxItems` sets the
   thumb count (two by default), and the stored value is always sorted. `minStepsBetweenThumbs`,
@@ -38,6 +37,12 @@ versioning follows [SemVer](https://semver.org/).
 - Visual builder: "Range slider" and "Listbox" palette fields; an imported range slider is no
   longer mistaken for a single-value slider.
   "Listbox" is also a presentation choice of single-value lists.
+
+### 🐛 Fixes
+
+- Typing `0` in a numeric field stores `0` instead of removing the property and emptying the
+  field. Enum, select, autocomplete and radio controls likewise keep `0`, `false` and `true`;
+  `null`, `undefined`, an empty string and `NaN` still clear the property (`7009d7c`).
 
 ### 📝 Documentation
 

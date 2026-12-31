@@ -30,16 +30,13 @@ React peut les importer directement, comme il le fait avec `src/composables/useO
 
 ## Ordre
 
-1. Commiter ce travail sur sa branche.
-2. Fusionner d'abord la [PR 8](https://github.com/FicSysFR/jsonforms_builder/pull/8) : la listbox à choix
-   unique passe par `useRadioGroupControl`, qui efface encore `0` et `false`.
-3. Attendre que la réécriture React soit terminée et commitée.
-4. Réunir les branches, puis porter dans l'ordre : curseur, accordéon, listbox (la seule sans composant de base).
+1. Attendre que la réécriture React soit terminée et commitée.
+2. Réunir les branches. `main` contient déjà la [PR 8](https://github.com/FicSysFR/jsonforms_builder/pull/8), qui conserve
+   `0` et `false` : la listbox à choix unique en dépend.
+3. Porter dans l'ordre : curseur, accordéon, listbox (la seule sans composant de base).
 
 Conflits à prévoir :
 
-- `changelog/2.3.0.md` avec la PR 8. Garder les deux textes, puis régénérer `CHANGELOG.md` avec
-  `yarn changelog:build` au lieu de le fusionner à la main.
 - `README.md` et `src/builder/palette.ts` avec le module (une ligne d'import dans la palette).
 - `src/composables/useSliderControl.ts`, si la réécriture React en extrait aussi des fonctions.
 

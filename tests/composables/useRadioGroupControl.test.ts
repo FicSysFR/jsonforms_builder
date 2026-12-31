@@ -21,6 +21,14 @@ describe('createRadioAdaptTarget', () => {
     expect(adapt('value')).toBe('value')
   })
 
+  it.each([0, false, true])('keeps %s, a legitimate enum value', (value) => {
+    expect(createRadioAdaptTarget('cleared')(value)).toBe(value)
+  })
+
+  it.each([null, undefined, '', Number.NaN])('clears %s', (value) => {
+    expect(createRadioAdaptTarget('cleared')(value)).toBe('cleared')
+  })
+
   it('adapts cleared values and tracks model and disabled state', async () => {
     vi.useFakeTimers()
     const mounted = mountControl(
