@@ -1,0 +1,19 @@
+/*
+ * Import after `@import "tailwindcss"` and `@import "@nuxt/ui"`:
+ *
+ *   @import "tailwindcss";
+ *   @import "@nuxt/ui";
+ *   @import "@ficsysfr/jsonforms_builder-larustkit/styles/vue.css";
+ *
+ * Tailwind does not scan `node_modules`: these lines declare the classes of the pages and of
+ * `@ficsysfr/jsonforms_builder`, installed next to this package (hoisted, pnpm) or inside it.
+ * A path without match is ignored.
+ *
+ * When this package is linked (`file:`, `link:`, workspace), the paths follow the real folder and
+ * may miss the library: the host then adds its own line, relative to its stylesheet, e.g.
+ *
+ *   @source "../../node_modules/@ficsysfr/jsonforms_builder/dist";
+ */
+@source "../dist/vue";
+@source "../../jsonforms_builder/dist";
+@source "../node_modules/@ficsysfr/jsonforms_builder/dist";

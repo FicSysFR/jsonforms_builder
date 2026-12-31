@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "outDir": "dist/types",
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@ficsysfr/jsonforms_builder/core": ["../src/core.ts"],
+      "@ficsysfr/jsonforms_builder/advanced": ["../src/advanced/index.ts"],
+      "@ficsysfr/jsonforms_builder/builder": ["../src/builder/index.ts"]
+    }
+  },
+  "include": ["resources/js/vue/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
